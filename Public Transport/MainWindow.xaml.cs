@@ -1,34 +1,34 @@
-﻿using System;
+﻿using PublicTransport.ViewModel;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using PublicTransport.ViewModel; 
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
 
 namespace PublicTransport
 {
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
     public partial class MainWindow : Window
     {
-        private VehicleViewModel _viewModel;
-
-        public MainWindow(VehicleViewModel viewModel)
+        public MainWindow()
         {
             InitializeComponent();
-            _viewModel = viewModel;
         }
-
-        public void DisplayVehicle()
+        public MainWindow(UserViewModel viewModel)
         {
-            TextBlock textBlock = new TextBlock();
-            textBlock.Text = _viewModel.VehicleInfo;
-            textBlock.FontSize = 16;
-            textBlock.Margin = new Thickness(20);
-
-            this.Content = textBlock;
+            InitializeComponent();
+            DataContext = viewModel;  // задаваме DataContext-а
         }
-
-        
         public void DisplayError()
         {
-            throw new Exception("КРИТИЧНА ГРЕШКА: Връзката с превозното средство е изгубена!");
+            throw new Exception("Това е тестова грешка");
         }
     }
 }
