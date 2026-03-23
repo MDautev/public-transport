@@ -4,7 +4,7 @@ using System.Text;
 
 namespace PublicTransport.Model
 {
-    class Vehicle
+     public class Vehicle
     {
         private int _id;
         public int GetId() { return _id; }
