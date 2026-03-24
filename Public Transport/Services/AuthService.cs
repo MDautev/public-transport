@@ -1,5 +1,7 @@
-﻿using BCrypt.Net;
+using BCrypt.Net;
 using PublicTransportSystem.Models;
+using PublicTransport.Model; 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -7,23 +9,35 @@ namespace PublicTransportSystem.Services
 {
     public class AuthService
     {
-        
         private List<User> _users = new List<User>();
 
         public void Register(string username, string password, UserRole role)
         {
+            [cite_start]
             string hash = BCrypt.Net.BCrypt.HashPassword(password);
+            User newUser;
 
-            if (role == UserRole.Passenger)
+            switch (role)
             {
-                _users.Add(new Passenger
-                {
-                    Username = username,
-                    PasswordHash = hash,
-                    Balance = 0
-                });
+                case UserRole.Passenger:
+                    newUser = new Passenger { Username = username, PasswordHash = hash, Balance = 0 };
+                    break;
+                case UserRole.Driver:
+                    newUser = new Driver { Username = username, PasswordHash = hash };
+                    break;
+                case UserRole.Controller:
+                    newUser = new Controller { Username = username, PasswordHash = hash };
+                    break;
+                case UserRole.Admin:
+                    newUser = new Passenger { Username = username, PasswordHash = hash };
+                    newUser.Role = UserRole.Admin;
+                    break;
+                default:
+                    newUser = new Passenger { Username = username, PasswordHash = hash }; 
+                    newUser.Role = role;
+                    break;
             }
- 
+            _users.Add(newUser);
         }
 
         public User Login(string username, string password)
@@ -31,6 +45,7 @@ namespace PublicTransportSystem.Services
             var foundUser = _users.FirstOrDefault(u => u.Username == username);
             if (foundUser == null) return null;
 
+            [cite_start] 
             bool isValid = BCrypt.Net.BCrypt.Verify(password, foundUser.PasswordHash);
             return isValid ? foundUser : null;
         }
