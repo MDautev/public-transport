@@ -1,4 +1,5 @@
-﻿using PublicTransport.ViewModel;
+using PublicTransport.ViewModel;
+using System;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,23 +13,25 @@ using System.Windows.Shapes;
 
 namespace PublicTransport
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
         }
-        public MainWindow(UserViewModel viewModel)
+
+        public MainWindow(VehicleViewModel viewModel)
         {
             InitializeComponent();
-            DataContext = viewModel;  // задаваме DataContext-а
+            this.DataContext = viewModel;
         }
+
+        public void DisplayVehicle()
+        {
+        }
+
         public void DisplayError()
         {
-            throw new Exception("Това е тестова грешка");
         }
     }
 }
