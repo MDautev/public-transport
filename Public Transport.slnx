@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="../PublicTransportSystem.Test/PublicTransportSystem.Test/PublicTransportSystem.Test.csproj" />
-  <Project Path="Public Transport/PublicTransportSystem.csproj" />
-</Solution>

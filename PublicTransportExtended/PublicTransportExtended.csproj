@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Public Transport\PublicTransport.csproj" />
     <ProjectReference Include="..\PublicTransport\PublicTransport.csproj" />
   </ItemGroup>
 

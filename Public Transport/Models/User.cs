@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace PublicTransportSystem.Models
+namespace PublicTransport.Models
 {
     public abstract class User
     {

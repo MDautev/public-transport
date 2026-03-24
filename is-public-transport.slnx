@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Public Transport/PublicTransport.csproj" />
+  <Project Path="PublicTransportExtended/PublicTransportExtended.csproj" />
+</Solution>

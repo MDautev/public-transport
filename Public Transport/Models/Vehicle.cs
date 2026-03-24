@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace PublicTransport.Model
+namespace PublicTransport.Models
 {
      public class Vehicle
     {

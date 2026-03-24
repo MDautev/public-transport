@@ -1,11 +1,10 @@
 using BCrypt.Net;
-using PublicTransportSystem.Models;
-using PublicTransport.Model; 
+using PublicTransport.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace PublicTransportSystem.Services
+namespace PublicTransport.Services
 {
     public class AuthService
     {
@@ -13,7 +12,7 @@ namespace PublicTransportSystem.Services
 
         public void Register(string username, string password, UserRole role)
         {
-            [cite_start]
+            // The tag was removed from here
             string hash = BCrypt.Net.BCrypt.HashPassword(password);
             User newUser;
 
@@ -33,7 +32,7 @@ namespace PublicTransportSystem.Services
                     newUser.Role = UserRole.Admin;
                     break;
                 default:
-                    newUser = new Passenger { Username = username, PasswordHash = hash }; 
+                    newUser = new Passenger { Username = username, PasswordHash = hash };
                     newUser.Role = role;
                     break;
             }
@@ -45,7 +44,7 @@ namespace PublicTransportSystem.Services
             var foundUser = _users.FirstOrDefault(u => u.Username == username);
             if (foundUser == null) return null;
 
-            [cite_start] 
+            // The tag was removed from here
             bool isValid = BCrypt.Net.BCrypt.Verify(password, foundUser.PasswordHash);
             return isValid ? foundUser : null;
         }

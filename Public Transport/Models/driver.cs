@@ -1,4 +1,4 @@
-namespace PublicTransport.Model
+namespace PublicTransport.Models
 {
     public class Driver : User
     {

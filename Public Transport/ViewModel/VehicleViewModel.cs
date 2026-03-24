@@ -1,5 +1,5 @@
 ﻿using System;
-using PublicTransport.Model; 
+using PublicTransport.Models; 
 
 namespace PublicTransport.ViewModel
 {

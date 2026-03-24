@@ -68,5 +68,18 @@ namespace PublicTransportExtended.Loggers
             }
             Console.WriteLine("=============================\n");
         }
+
+        public void DeleteEvent(int eventId)
+        {
+            // TryRemove searches for the key and removes the pair if it exists
+            if (_logMessages.TryRemove(eventId, out string removedMessage))
+            {
+                Console.WriteLine($"[Success] Event {eventId} was deleted: {removedMessage}");
+            }
+            else
+            {
+                Console.WriteLine($"[Error] Event {eventId} not found.");
+            }
+        }
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace PublicTransportSystem.Models
+﻿namespace PublicTransport.Models
 {
     public enum UserRole
     {
