@@ -49,5 +49,41 @@ namespace PublicTransport.Models
             _lastUpdate = DateTime.Now;
         }
 
+        // ==========================================
+        // БАЗА ДАННИ В ПАМЕТТА И МЕТОДИ ЗА РАБОТА
+        // ==========================================
+        private static List<Vehicle> _vehiclesDatabase = new List<Vehicle>();
+
+        // 1. Метод за ВЪВЕЖДАНЕ (Insert)
+        public static void InsertVehicle(Vehicle vehicle)
+        {
+            _vehiclesDatabase.Add(vehicle);
+        }
+
+        // 2. Метод за ТЪРСЕНЕ (Search)
+        public static Vehicle SearchVehicle(int id)
+        {
+            // Обикаляме списъка и търсим съвпадение по ID
+            foreach (var v in _vehiclesDatabase)
+            {
+                if (v.GetId() == id)
+                {
+                    return v;
+                }
+            }
+            return null; 
+        }
+
+        // 3. Метод за ИЗТРИВАНЕ (Delete)
+        public static bool DeleteVehicle(int id)
+        {
+            Vehicle vehicleToRemove = SearchVehicle(id);
+            if (vehicleToRemove != null)
+            {
+                _vehiclesDatabase.Remove(vehicleToRemove);
+                return true; 
+            }
+            return false; 
+        }
     }
 }
