@@ -85,5 +85,15 @@ namespace PublicTransport.Models
             }
             return false; 
         }
+
+        // 4. Метод за ИЗТРИВАНЕ ПО КРИТЕРИЙ
+        public static int DeleteVehiclesByCriterion(Predicate<Vehicle> criterion)
+        {
+            // RemoveAll минава през целия списък и трие всеки обект, 
+            // за който criterion (условието) е вярно.
+            // Връща като резултат броя на изтритите елементи.
+            int removedCount = _vehiclesDatabase.RemoveAll(criterion);
+            return removedCount;
+        }
     }
 }

@@ -79,5 +79,26 @@ namespace PublicTransport.ViewModel
                 Console.WriteLine($"[ViewModel] Error: Deletion failed. ID {deleteId} was not found.");
             }
         }
+
+        // ========================================================
+        // ЗАДАЧА: ИЗТРИВАНЕ ПО КРИТЕРИЙ
+        // ========================================================
+
+        // Пример 1: Изтриване по конкретен статус (напр. "Inactive" или "In Repair")
+        public void DeleteVehiclesByStatus(string statusToDelete)
+        {
+            
+            int deletedCount = Vehicle.DeleteVehiclesByCriterion(v => v.GetStatus() == statusToDelete);
+
+            Console.WriteLine($"[ViewModel] Изтрити са {deletedCount} превозни средства със статус '{statusToDelete}'.");
+        }
+
+        // Пример 2: Изтриване на всички превозни средства, които нямат GPS сигнал
+        public void DeleteVehiclesWithoutGps()
+        {
+            int deletedCount = Vehicle.DeleteVehiclesByCriterion(v => v.ValidPosition == false);
+
+            Console.WriteLine($"[ViewModel] Изтрити са {deletedCount} превозни средства без GPS сигнал (невалидна позиция).");
+        }
     }
 }
