@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace PublicTransport.Models
 {
-     public class Vehicle
+    public class Vehicle
     {
         private int _id;
         public int GetId() { return _id; }
@@ -58,6 +59,16 @@ namespace PublicTransport.Models
         public static void InsertVehicle(Vehicle vehicle)
         {
             _vehiclesDatabase.Add(vehicle);
+        }
+
+        // ВЪВЕЖДАНЕ ЧРЕЗ LINQ (Решение за Issue #12)
+        public static void InsertMultipleVehiclesWithLINQ(IEnumerable<Vehicle> newVehicles)
+        {
+            var vehiclesToAdd = newVehicles
+                .Where(nv => nv != null && !_vehiclesDatabase.Any(dbv => dbv.GetId() == nv.GetId()))
+                .ToList();
+
+            _vehiclesDatabase.AddRange(vehiclesToAdd);
         }
 
         // 2. Метод за ТЪРСЕНЕ (Search)
