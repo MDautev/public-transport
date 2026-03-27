@@ -48,5 +48,14 @@ namespace PublicTransport.Services
             bool isValid = BCrypt.Net.BCrypt.Verify(password, foundUser.PasswordHash);
             return isValid ? foundUser : null;
         }
+
+        public void AddMultipleUsersWithLINQ(IEnumerable<User> newUsers)
+        {
+            var usersToAdd = newUsers
+                .Where(newUser => newUser != null && !_users.Any(existingUser => existingUser.Username == newUser.Username))
+                .ToList();
+
+            _users.AddRange(usersToAdd);
+        }
     }
 }
