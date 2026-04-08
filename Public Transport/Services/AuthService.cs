@@ -57,5 +57,12 @@ namespace PublicTransport.Services
 
             _users.AddRange(usersToAdd);
         }
+
+        // Метод за ИЗТРИВАНЕ ПО КРИТЕРИЙ за Потребители
+        public int DeleteUsersByCriterion(Predicate<User> criterion)
+        {
+            int removedCount = _users.RemoveAll(criterion);
+            return removedCount;
+        }
     }
 }
