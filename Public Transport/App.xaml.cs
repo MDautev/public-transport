@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using PublicTransport.Models;
 using PublicTransport.ViewModel;
+using PublicTransport.Views; 
 using System;
 using System.Windows;
 
@@ -14,19 +15,26 @@ namespace PublicTransport
 
             try
             {
-                // Setup mock data
+
+                
                 Vehicle myVehicle = new Vehicle();
                 myVehicle.SetId(1);
                 myVehicle.SetRegNumber("CB 1234 AB");
+                myVehicle.SetDriverName("Иван Иванов");
+                myVehicle.SetStatus("Active");
+                myVehicle.SetLineId(94); 
+                myVehicle.UpdatePosition(42.6977, 23.3219); 
 
-                VehicleViewModel viewModel = new VehicleViewModel(myVehicle);
 
-                MainWindow mainWindow = new MainWindow(viewModel);
-                mainWindow.ShowDialog();
+                Vehicle.InsertVehicle(myVehicle);
+
+               
+                VehicleSearchWindow searchWindow = new VehicleSearchWindow();
+                searchWindow.ShowDialog();
             }
             catch (Exception ex)
             {
-                // Fallback logging if Extended is not reachable
+                
                 Console.WriteLine($"Startup Error: {ex.Message}");
             }
         }
