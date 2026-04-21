@@ -21,5 +21,18 @@ namespace PublicTransportExtended.Helpers
             loggerFactory.AddProvider(new FileLoggerProvider());
             return loggerFactory.CreateLogger(categoryName);
         }
+        // НОВ МЕТОД: Връща DatabaseLogger
+        public static ILogger GetDatabaseLogger(string categoryName)
+        {
+            var loggerFactory = new LoggerFactory();
+            loggerFactory.AddProvider(new DatabaseLoggerProvider());
+            return loggerFactory.CreateLogger(categoryName);
+        }
+
+        // НОВ МЕТОД: Връща DatabaseLogger за работа с Log таблицата
+        public static DatabaseLogger GetDatabaseLoggerInstance(string categoryName)
+        {
+            return new DatabaseLogger(categoryName);
+        }
     }
 }

@@ -7,6 +7,21 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
+		<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+			<TextBlock Text="Public Transport System"
+					   FontSize="24"
+					   FontWeight="Bold"
+					   HorizontalAlignment="Center"
+					   Margin="0,0,0,20"/>
 
+			<Button Content="📋 Преглед на логове"
+					Click="OpenLogWindow_Click"
+					Width="200"
+					Height="40"
+					FontSize="14"
+					Background="#007BFF"
+					Foreground="White"
+					Cursor="Hand"/>
+		</StackPanel>
     </Grid>
 </Window>

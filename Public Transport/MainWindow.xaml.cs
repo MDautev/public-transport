@@ -25,6 +25,11 @@ namespace PublicTransport
             InitializeComponent();
             this.DataContext = viewModel;
         }
+        private void OpenLogWindow_Click(object sender, RoutedEventArgs e)
+        {
+            LogWindow logWindow = new LogWindow();
+            logWindow.ShowDialog();
+        }
 
         public void DisplayVehicle()
         {
