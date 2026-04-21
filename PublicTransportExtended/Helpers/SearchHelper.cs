@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using PublicTransport.Model;
+using PublicTransport.Models;
 using PublicTransport.Others;
 
 namespace PublicTransportExtended.Helpers
@@ -10,20 +10,24 @@ namespace PublicTransportExtended.Helpers
     {
         //търсене в User
         //търсене напотребител по име
+        // Търсене на потребител по име
         public static List<User> SearchUsersByName(List<User> users, string searchText)
         {
             if (string.IsNullOrWhiteSpace(searchText))
                 return users;
 
-            return users.Where(u => u.GetNames()
-                .ToLower()
+            // Използваме точното име на свойството: Username
+            return users.Where(u => u.Username != null && u.Username.ToLower()
                 .Contains(searchText.ToLower()))
                 .ToList();
         }
-        //търсене напотребител по роля
-        public static List<User> SearchUsersByRole(List<User> users, UserRolesEnum role)
+
+        // Търсене на потребител по роля
+        public static List<User> SearchUsersByRole(List<User> users, UserRole role)
         {
-            return users.Where(u => u.GetRole() == role).ToList();
+            // Използваме точното име на свойството: Role
+            // Внимавай: типът трябва да е UserRole (както е в User.cs)
+            return users.Where(u => u.Role == role).ToList();
         }
 
 

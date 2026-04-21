@@ -81,5 +81,17 @@ namespace PublicTransportExtended.Loggers
                 Console.WriteLine($"[Error] Event {eventId} not found.");
             }
         }
+        // ---  ISSUE #8 ---
+        public void PrintMessageByEventId(int eventId)
+        {
+            if (_logMessages.TryGetValue(eventId, out string message))
+            {
+                Console.WriteLine($"\n[УСПЕХ - ISSUE #8] Намерено съобщение за EventID {eventId}: {message}");
+            }
+            else
+            {
+                Console.WriteLine($"\n[ГРЕШКА] Съобщение с EventID {eventId} не е намерено.");
+            }
+        }
     }
 }

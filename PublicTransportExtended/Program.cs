@@ -1,4 +1,3 @@
-// File: Program.cs (модифициран)
 using Microsoft.Extensions.Logging;
 using PublicTransport.Models;
 using PublicTransport.Services;
@@ -6,6 +5,7 @@ using PublicTransportExtended.Helpers;
 using PublicTransportExtended.Loggers;
 using PublicTransportExtended.Others;
 using System;
+using System.Collections.Generic; // Добавено, за да не гърми List<Vehicle>
 
 namespace PublicTransportExtended
 {
@@ -14,6 +14,8 @@ namespace PublicTransportExtended
         [STAThread]
         static void Main(string[] args)
         {
+
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
             try
             {
                 // Използване на DatabaseLogger вместо конзолния
@@ -86,6 +88,17 @@ namespace PublicTransportExtended
                 {
                     Console.WriteLine(log.GetFormattedLog());
                 }
+
+                // ==========================================
+                // ДЕМОНСТРАЦИЯ НА ISSUE #8 (HashLogger)
+                // ==========================================
+                Console.WriteLine("\n>>> Демонстрация на Issue #8 (Търсене в HashLogger):");
+                HashLogger testHashLogger = new HashLogger("Issue8_Test");
+                testHashLogger.Log<string>(LogLevel.Error, new EventId(999), "КРИТИЧНА ГРЕШКА: Автобусът спука гума!", null, (s, e) => s);
+
+                // Търсим я по ID!
+                testHashLogger.PrintMessageByEventId(999);
+                // ==========================================
 
             }
             catch (Exception ex)
