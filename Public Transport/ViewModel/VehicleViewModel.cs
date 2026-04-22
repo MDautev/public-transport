@@ -7,12 +7,21 @@ namespace PublicTransport.ViewModel
     {
         private Vehicle _vehicle;
 
+        // 1. ДОБАВЯМЕ ВРЪЗКАТА С БАЗАTA ДАННИ
+        private VehicleRepositoryDb _dbRepository;
+
         public VehicleViewModel(Vehicle vehicle)
         {
             _vehicle = vehicle;
+            _dbRepository = new VehicleRepositoryDb(); // Инициализираме базата
         }
 
-        
+        public void SetVehicle(Vehicle newVehicle)
+        {
+            _vehicle = newVehicle;
+        }
+
+
         public string VehicleInfo
         {
             get
@@ -36,60 +45,64 @@ namespace PublicTransport.ViewModel
             }
         }
 
-        
+
+        // ========================================================
+        // МОДИФИЦИРАНИ МЕТОДИ (ЗАДАЧА ОТ УПР. 4)
+        // ========================================================
+        // 1. ДОБАВЯНЕ В БАЗАТА ДАННИ
         public void AddToDatabase()
         {
-            
-            Vehicle.InsertVehicle(_vehicle);
+
+            _dbRepository.AddVehicle(_vehicle);
             Console.WriteLine($"[ViewModel] Успешно добавено: {_vehicle.GetRegNumber()}");
         }
 
-        
+        // 2. ТЪРСЕНЕ В БАЗАТА ДАННИ
         public bool SearchInDatabase(int searchId)
         {
-            Vehicle foundVehicle = Vehicle.SearchVehicle(searchId);
+            Vehicle foundVehicle = _dbRepository.SearchVehicle(searchId);
 
             if (foundVehicle != null)
             {
                 _vehicle = foundVehicle;
-                Console.WriteLine($"[ViewModel] Vehicle found with reg. number: {_vehicle.GetRegNumber()}");
+                Console.WriteLine($"[ViewModel] Намерено превозно средство с рег. номер: {_vehicle.GetRegNumber()}");
                 return true; 
             }
             else
             {
-                Console.WriteLine($"[ViewModel] Error: Vehicle with ID {searchId} does not exist!");
+                Console.WriteLine($"[ViewModel] Грешка: Превозно средство с ID {searchId} не съществува!");
                 return false; 
             }
         }
 
-        
+        // 3. ИЗТРИВАНЕ ОТ БАЗАТА ДАННИ
         public void DeleteFromDatabase(int deleteId)
         {
-            bool success = Vehicle.DeleteVehicle(deleteId);
+            bool success = _dbRepository.DeleteVehicle(deleteId);
 
             if (success)
             {
-                Console.WriteLine($"[ViewModel] Vehicle with ID {deleteId} was successfully deleted.");
+                Console.WriteLine($"[ViewModel] Превозно средство с ID {deleteId} беше изтрито успешно.");
             }
             else
             {
-                Console.WriteLine($"[ViewModel] Error: Deletion failed. ID {deleteId} was not found.");
+                Console.WriteLine($"[ViewModel] Грешка: Превозно средство с ID {deleteId} не бе намерено");
             }
         }
 
-        
+        // 4. ИЗТРИВАНЕ ПО СТАТУС
         public void DeleteVehiclesByStatus(string statusToDelete)
         {
             
-            int deletedCount = Vehicle.DeleteVehiclesByCriterion(v => v.GetStatus() == statusToDelete);
+            int deletedCount = _dbRepository.DeleteByStatus(statusToDelete);
 
             Console.WriteLine($"[ViewModel] Изтрити са {deletedCount} превозни средства със статус '{statusToDelete}'.");
         }
 
-        
+        // 5. ИЗТРИВАНЕ БЕЗ GPS
         public void DeleteVehiclesWithoutGps()
         {
-            int deletedCount = Vehicle.DeleteVehiclesByCriterion(v => v.ValidPosition == false);
+            int deletedCount = _dbRepository.DeleteWithoutGps();
 
             Console.WriteLine($"[ViewModel] Изтрити са {deletedCount} превозни средства без GPS сигнал (невалидна позиция).");
         }
