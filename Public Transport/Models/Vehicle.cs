@@ -9,6 +9,10 @@ namespace PublicTransport.Models
 {
     public class Vehicle
     {
+
+        // Празен конструктор
+        public Vehicle() { }
+
         private int _id;
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]

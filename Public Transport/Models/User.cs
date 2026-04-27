@@ -4,6 +4,9 @@ namespace PublicTransport.Models
 {
     public abstract class User
     {
+
+        // Празен конструктор
+        public User() { }
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Username is required")]
