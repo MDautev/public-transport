@@ -5,20 +5,20 @@ namespace PublicTransport.ViewModel
 {
     public class VehicleViewModel
     {
-        private Vehicle _vehicle;
+        public Vehicle CurrentVehicle { get; set; }
 
         // 1. ДОБАВЯМЕ ВРЪЗКАТА С БАЗАTA ДАННИ
         private VehicleRepositoryDb _dbRepository;
 
         public VehicleViewModel(Vehicle vehicle)
         {
-            _vehicle = vehicle;
+            CurrentVehicle = vehicle;
             _dbRepository = new VehicleRepositoryDb(); // Инициализираме базата
         }
 
         public void SetVehicle(Vehicle newVehicle)
         {
-            _vehicle = newVehicle;
+            CurrentVehicle = newVehicle;
         }
 
 
@@ -27,14 +27,14 @@ namespace PublicTransport.ViewModel
             get
             {
                 string info = $"--- ИНФОРМАЦИЯ ЗА ПРЕВОЗНО СРЕДСТВО ---\r\n" +
-                              $"Рег. номер: {_vehicle.GetRegNumber()}\r\n" +
-                              $"Шофьор: {_vehicle.GetDriverName()}\r\n" +
-                              $"Статус: {_vehicle.GetStatus()}\r\n";
+                              $"Рег. номер: {CurrentVehicle.GetRegNumber()}\r\n" +
+                              $"Шофьор: {CurrentVehicle.GetDriverName()}\r\n" +
+                              $"Статус: {CurrentVehicle.GetStatus()}\r\n";
 
                 
-                if (_vehicle.ValidPosition)
+                if (CurrentVehicle.ValidPosition)
                 {
-                    info += $"GPS Координати: {_vehicle.GetCurrentLatitude()}, {_vehicle.GetCurrentLongtude()}\r\n";
+                    info += $"GPS Координати: {CurrentVehicle.GetCurrentLatitude()}, {CurrentVehicle.GetCurrentLongtude()}\r\n";
                 }
                 else
                 {
@@ -53,8 +53,8 @@ namespace PublicTransport.ViewModel
         public void AddToDatabase()
         {
 
-            _dbRepository.AddVehicle(_vehicle);
-            Console.WriteLine($"[ViewModel] Успешно добавено: {_vehicle.GetRegNumber()}");
+            _dbRepository.AddVehicle(CurrentVehicle);
+            Console.WriteLine($"[ViewModel] Успешно добавено: {CurrentVehicle.GetRegNumber()}");
         }
 
         // 2. ТЪРСЕНЕ В БАЗАТА ДАННИ
@@ -64,8 +64,8 @@ namespace PublicTransport.ViewModel
 
             if (foundVehicle != null)
             {
-                _vehicle = foundVehicle;
-                Console.WriteLine($"[ViewModel] Намерено превозно средство с рег. номер: {_vehicle.GetRegNumber()}");
+                CurrentVehicle = foundVehicle;
+                Console.WriteLine($"[ViewModel] Намерено превозно средство с рег. номер: {CurrentVehicle.GetRegNumber()}");
                 return true; 
             }
             else
