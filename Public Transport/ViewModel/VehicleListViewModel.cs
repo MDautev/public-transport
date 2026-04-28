@@ -13,8 +13,16 @@ namespace PublicTransport.ViewModel
         private ObservableCollection<Vehicle> _vehicles;
         private Vehicle _selectedVehicle;
 
+        private List<Vehicle> _allVehiclesFromDb;
+
         public VehicleListViewModel()
         {
+
+            using (var context = new TransportDbContext())
+            {
+                context.Database.EnsureCreated();
+            }
+
             LoadVehicles();
         }
 
@@ -42,9 +50,36 @@ namespace PublicTransport.ViewModel
         {
             using (var context = new TransportDbContext())
             {
-                var vehicles = context.Vehicles.ToList();
-                Vehicles = new ObservableCollection<Vehicle>(vehicles);
+                _allVehiclesFromDb = context.Vehicles.ToList();
+                Vehicles = new ObservableCollection<Vehicle>(_allVehiclesFromDb);
             }
+        }
+
+        public void ApplyComplexFilter(string statusFilter, string lineFilterText)
+        {
+            // 1. Започваме с пълния списък от базата данни
+            var query = _allVehiclesFromDb.AsEnumerable();
+
+            if (statusFilter != "Всички статуси" && !string.IsNullOrEmpty(statusFilter))
+            {
+                query = query.Where(v => v.Status != null && v.Status.ToLower() == statusFilter.ToLower());
+            }
+
+            if (!string.IsNullOrWhiteSpace(lineFilterText))
+            {
+                if (int.TryParse(lineFilterText.Trim(), out int lineId))
+                {
+                    query = query.Where(v => v.LineId == lineId);
+                }
+            }
+
+            var finalResult = query.OrderBy(v => v.LineId).ThenBy(v => v.Id).ToList();
+            Vehicles = new ObservableCollection<Vehicle>(finalResult);
+        }
+
+        public void ClearFilters()
+        {
+            Vehicles = new ObservableCollection<Vehicle>(_allVehiclesFromDb.OrderBy(v => v.Id).ToList());
         }
 
         public void AddVehicle()

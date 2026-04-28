@@ -45,5 +45,24 @@ namespace PublicTransport.Components
                 }
             }
         }
+
+        private void ApplyFilter_Click(object sender, RoutedEventArgs e)
+        {
+            
+            string selectedStatus = ((ComboBoxItem)cmbStatusFilter.SelectedItem)?.Content.ToString();
+
+            string lineText = txtLineFilter.Text;
+
+            _viewModel.ApplyComplexFilter(selectedStatus, lineText);
+        }
+
+        private void ClearFilter_Click(object sender, RoutedEventArgs e)
+        {
+            cmbStatusFilter.SelectedIndex = 0;
+            txtLineFilter.Text = string.Empty;
+
+            _viewModel.ClearFilters();
+        }
+
     }
 }

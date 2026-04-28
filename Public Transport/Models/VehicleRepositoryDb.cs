@@ -11,7 +11,7 @@ namespace PublicTransport.Models
         public VehicleRepositoryDb()
         {
             _context = new TransportDbContext();
-
+       
             _context.Database.EnsureCreated();
         }
 
