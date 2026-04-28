@@ -1,5 +1,6 @@
 using BCrypt.Net;
 using PublicTransport.Models;
+using PublicTransport.Models.Database;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,41 +13,53 @@ namespace PublicTransport.Services
 
         public void Register(string username, string password, UserRole role)
         {
-            // The tag was removed from here
-            string hash = BCrypt.Net.BCrypt.HashPassword(password);
-            User newUser;
 
-            switch (role)
+            using (var context = new TransportDbContext())
             {
-                case UserRole.Passenger:
-                    newUser = new Passenger { Username = username, PasswordHash = hash, Balance = 0 };
-                    break;
-                case UserRole.Driver:
-                    newUser = new Driver { Username = username, PasswordHash = hash };
-                    break;
-                case UserRole.Controller:
-                    newUser = new Controller { Username = username, PasswordHash = hash };
-                    break;
-                case UserRole.Admin:
-                    newUser = new Passenger { Username = username, PasswordHash = hash };
-                    newUser.Role = UserRole.Admin;
-                    break;
-                default:
-                    newUser = new Passenger { Username = username, PasswordHash = hash };
-                    newUser.Role = role;
-                    break;
+                if (context.Users.Any(u => u.Username == username))
+                {
+                    throw new Exception("Потребител с това име вече съществува!");
+                }
+
+                string hash = BCrypt.Net.BCrypt.HashPassword(password);
+
+                User newUser;
+
+                switch (role)
+                {
+                    case UserRole.Passenger:
+                        newUser = new Passenger { Username = username, PasswordHash = hash, Balance = 0 };
+                        break;
+                    case UserRole.Driver:
+                        newUser = new Driver { Username = username, PasswordHash = hash };
+                        break;
+                    case UserRole.Controller:
+                        newUser = new Controller { Username = username, PasswordHash = hash };
+                        break;
+                    case UserRole.Admin:
+                        newUser = new Passenger { Username = username, PasswordHash = hash, Role = UserRole.Admin };
+                        break;
+                    default:
+                        newUser = new Passenger { Username = username, PasswordHash = hash, Role = role };
+                        break;
+                }
+
+                context.Users.Add(newUser);
+                context.SaveChanges();
             }
-            _users.Add(newUser);
+
         }
 
         public User Login(string username, string password)
         {
-            var foundUser = _users.FirstOrDefault(u => u.Username == username);
-            if (foundUser == null) return null;
+            using (var context = new TransportDbContext())
+            {
+                var foundUser = context.Users.FirstOrDefault(u => u.Username == username);
+                if (foundUser == null) return null;
 
-            // The tag was removed from here
-            bool isValid = BCrypt.Net.BCrypt.Verify(password, foundUser.PasswordHash);
-            return isValid ? foundUser : null;
+                bool isValid = BCrypt.Net.BCrypt.Verify(password, foundUser.PasswordHash);
+                return isValid ? foundUser : null;
+            }
         }
 
         public void AddMultipleUsersWithLINQ(IEnumerable<User> newUsers)

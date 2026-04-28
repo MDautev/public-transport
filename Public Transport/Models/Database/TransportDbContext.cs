@@ -8,7 +8,9 @@ namespace PublicTransport.Models.Database
         
         public DbSet<Vehicle> Vehicles { get; set; }
 
-        
+        public DbSet<User> Users { get; set; }
+
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             // Използваме локална база данни, която идва вградена във Visual Studio
@@ -19,6 +21,10 @@ namespace PublicTransport.Models.Database
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Passenger>();
+            modelBuilder.Entity<Driver>();
+            modelBuilder.Entity<Controller>();
 
             modelBuilder.Entity<Vehicle>().HasData(
                 // --- Линия 94 ---

@@ -1,5 +1,6 @@
-﻿using System.Windows;
+﻿using PublicTransport.Models.Database;
 using PublicTransport.Views;
+using System.Windows;
 
 namespace PublicTransport
 {
@@ -9,21 +10,28 @@ namespace PublicTransport
         {
             base.OnStartup(e);
 
-            // ТЕСТ 1: Директно показване на AddVehicleWindow
-            //var testWindow = new AddVehicleWindow();
-            //testWindow.ShowDialog();
+            this.ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-            // ТЕСТ 2: Директно показване на VehicleSearchWindow
-            //var testWindow = new VehicleSearchWindow();
-            //testWindow.ShowDialog();
+            using (var context = new TransportDbContext())
+            {
+                context.Database.EnsureCreated();
+            }
 
-            // ТЕСТ 3: Директно показване на LogWindow
-            // var testWindow = new LogWindow();
-            // testWindow.ShowDialog();
+            var loginWindow = new LoginWindow();
+            bool? loginResult = loginWindow.ShowDialog();
 
-            // ТЕСТ 4: Нормално стартиране с MainWindow
-            var window = new MainWindow();
-            window.Show();
+            if (loginResult == true)
+            {
+                this.ShutdownMode = ShutdownMode.OnLastWindowClose;
+
+                var window = new MainWindow(); 
+                window.Show();
+            }
+            else
+            {
+                
+                this.Shutdown();
+            }
         }
     }
 }

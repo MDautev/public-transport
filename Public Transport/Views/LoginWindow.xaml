@@ -1,0 +1,50 @@
+﻿<Window x:Class="PublicTransport.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Система за достъп" Height="350" Width="350" WindowStartupLocation="CenterScreen">
+    <TabControl Margin="10">
+
+        <TabItem Header="🔑 Вход">
+            <StackPanel Margin="20" VerticalAlignment="Center">
+                <TextBlock Text="Потребител:" FontWeight="Bold"/>
+                <TextBox x:Name="txtLoginUser" Margin="0,5,0,10" Height="25"/>
+
+                <TextBlock Text="Парола:" FontWeight="Bold"/>
+                <PasswordBox x:Name="txtLoginPass" Margin="0,5,0,20" Height="25"/>
+
+                <Button Content="Влез в системата" Click="Login_Click" Background="#0078D7" Foreground="White" Height="35" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </StackPanel>
+        </TabItem>
+
+        <TabItem Header="📝 Регистрация">
+            <StackPanel Margin="20" VerticalAlignment="Center">
+                <TextBlock Text="Нов потребител:" FontWeight="Bold"/>
+                <TextBox x:Name="txtRegUser" Margin="0,5,0,10" Height="25"/>
+
+                <TextBlock Text="Парола:" FontWeight="Bold"/>
+                <PasswordBox x:Name="txtRegPass" Margin="0,5,0,10" Height="25"/>
+
+                <TextBlock Text="Роля:" FontWeight="Bold"/>
+                <ComboBox x:Name="cmbRole" Margin="0,5,0,20" Height="25" SelectedIndex="0">
+                    <ComboBoxItem Content="Пътник (Read-only)"/>
+                    <ComboBoxItem Content="Администратор (Пълен достъп)"/>
+                </ComboBox>
+
+                <Button Content="Регистрирай ме" Click="Register_Click" Background="#28A745" Foreground="White" Height="35" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </StackPanel>
+        </TabItem>
+
+    </TabControl>
+</Window>

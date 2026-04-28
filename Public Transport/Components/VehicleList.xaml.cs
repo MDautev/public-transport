@@ -16,6 +16,14 @@ namespace PublicTransport.Components
             InitializeComponent();
             _viewModel = new VehicleListViewModel();
             vehicleGrid.DataContext = _viewModel;
+
+            if (AppSession.CurrentUser != null && AppSession.CurrentUser.Role == Models.UserRole.Passenger)
+            {
+                
+                btnAdd.Visibility = Visibility.Collapsed;      
+                btnDeleteMenu.Visibility = Visibility.Collapsed; 
+                vehicleGrid.Columns.Last().Visibility = Visibility.Collapsed; 
+            }
         }
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
@@ -62,6 +70,44 @@ namespace PublicTransport.Components
             txtLineFilter.Text = string.Empty;
 
             _viewModel.ClearFilters();
+        }
+
+        private void DeleteSelected_Click(object sender, RoutedEventArgs e)
+        {
+            var selected = vehicleGrid.SelectedItem as Vehicle;
+            if (selected != null)
+            {
+                var repo = new VehicleRepositoryDb();
+                bool success = repo.DeleteVehicle(selected.Id);
+
+                if (success)
+                {
+                    _viewModel.LoadVehicles(); 
+                    MessageBox.Show($"Превозно средство {selected.RegNumber} беше изтрито.");
+                }
+            }
+            else
+            {
+                MessageBox.Show("Моля, изберете ред от таблицата първо.");
+            }
+        }
+
+        private void DeleteBroken_Click(object sender, RoutedEventArgs e)
+        {
+            var repo = new VehicleRepositoryDb();
+            int count = repo.DeleteByStatus("Broken");
+
+            _viewModel.LoadVehicles();
+            MessageBox.Show($"Изтрити бяха {count} аварирали превозни средства.");
+        }
+
+        private void DeleteNoGps_Click(object sender, RoutedEventArgs e)
+        {
+            var repo = new VehicleRepositoryDb();
+            int count = repo.DeleteWithoutGps();
+
+            _viewModel.LoadVehicles();
+            MessageBox.Show($"Изтрити бяха {count} превозни средства без валиден GPS.");
         }
 
     }

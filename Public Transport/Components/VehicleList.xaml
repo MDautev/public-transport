@@ -20,11 +20,11 @@
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="Auto" MinWidth="514.803"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Grid.Column="0" Content="➕ Добави ново" Click="AddButton_Click" Background="#28A745" Foreground="White" Padding="15,5" FontWeight="Bold" Cursor="Hand">
+                <Button x:Name="btnAdd" Grid.Column="0" Content="➕ Добави ново" Click="AddButton_Click" Background="#28A745" Foreground="White" Padding="15,5" FontWeight="Bold" Cursor="Hand">
                     <Button.Resources>
                         <Style TargetType="Border">
                             <Setter Property="CornerRadius" Value="5"/>
@@ -32,7 +32,23 @@
                     </Button.Resources>
                 </Button>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="btnDeleteMenu" Content="🗑️ Изтриване..." Grid.Column="1" Background="#DC3545" Foreground="White" Padding="10,5" Margin="10,0,0,0" FontWeight="Bold" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </Button.Resources>
+                    <Button.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="Изтрий избрания запис" Click="DeleteSelected_Click"/>
+                            <Separator/>
+                            <MenuItem Header="Изтрий всички АВАРИРАЛИ (Broken)" Click="DeleteBroken_Click"/>
+                            <MenuItem Header="Изтрий записи без GPS данни" Click="DeleteNoGps_Click"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Height="28" Margin="10,0,0,0">
 
                     <TextBlock Text="Линия:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,5,0"/>
                     <TextBox x:Name="txtLineFilter" Width="60" Margin="0,0,15,0" Padding="2" VerticalContentAlignment="Center" ToolTip="Въведете номер на линия (напр. 94)"/>
