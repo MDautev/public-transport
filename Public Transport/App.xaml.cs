@@ -1,42 +1,29 @@
-﻿using Microsoft.Extensions.Logging;
-using PublicTransport.Models;
-using PublicTransport.ViewModel;
+﻿using System.Windows;
 using PublicTransport.Views;
-using System;
-using System.Windows;
 
 namespace PublicTransport
 {
-    public partial class App : System.Windows.Application
+    public partial class App : Application
     {
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
-            try
-            {
+            // ТЕСТ 1: Директно показване на AddVehicleWindow
+            //var testWindow = new AddVehicleWindow();
+            //testWindow.ShowDialog();
 
+            // ТЕСТ 2: Директно показване на VehicleSearchWindow
+            //var testWindow = new VehicleSearchWindow();
+            //testWindow.ShowDialog();
 
-                Vehicle myVehicle = new Vehicle();
-                myVehicle.SetId(1);
-                myVehicle.SetRegNumber("CB 1234 AB");
-                myVehicle.SetDriverName("Иван Иванов");
-                myVehicle.SetStatus("Active");
-                myVehicle.SetLineId(94);
-                myVehicle.UpdatePosition(42.6977, 23.3219);
+            // ТЕСТ 3: Директно показване на LogWindow
+            // var testWindow = new LogWindow();
+            // testWindow.ShowDialog();
 
-
-                Vehicle.InsertVehicle(myVehicle);
-
-
-                VehicleSearchWindow searchWindow = new VehicleSearchWindow();
-                searchWindow.ShowDialog();
-            }
-            catch (Exception ex)
-            {
-
-                Console.WriteLine($"Startup Error: {ex.Message}");
-            }
+            // ТЕСТ 4: Нормално стартиране с MainWindow
+            var window = new MainWindow();
+            window.Show();
         }
     }
 }

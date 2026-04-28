@@ -19,8 +19,8 @@ namespace PublicTransport.Models
         public void SetName(string value) { _name = value; }
 
         private string _type;
-        public string GetType() { return _type; }
-        public void SetType(string value) { _type = value; }
+        public string GetLineType() { return _type; }
+        public void SetLineType(string value) { _type = value; }
 
         private string _startStop;
         public string GetStartStop() { return _startStop; }
